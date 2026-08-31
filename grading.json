@@ -1,0 +1,9 @@
+[
+ {"test": "ReceiptLineTest",  "name": "receiptLine",  "points": 12},
+ {"test": "ReceiptTotalTest", "name": "receiptTotal", "points": 8},
+ {"test": "AverageTest",      "name": "average",      "points": 20},
+ {"test": "TempRowTest",      "name": "tempRow",      "points": 20},
+ {"test": "SumOfIntsTest",    "name": "sumOfInts",    "points": 20},
+ {"test": "FirstWordTest",    "name": "firstWord",    "points": 8},
+ {"test": "TipSummaryTest",   "name": "tipSummary",   "points": 12}
+]
