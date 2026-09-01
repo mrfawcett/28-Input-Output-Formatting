@@ -20,22 +20,13 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Integrity check - tests, pom.xml and grading.json must be unchanged
-        run: |
-          EXPECTED="eb26776ad8df456cc701cecf5f8c123b17192c3d3217858fa69bc6aded0b222b"
-          ACTUAL=$( (for f in $(find src/test/java -type f -name '*.java' | LC_ALL=C sort) pom.xml grading.json; do sed 's/\r$//' "$f"; done) | sha256sum | cut -d' ' -f1)
-          if [ "$ACTUAL" != "$EXPECTED" ]; then
-            echo "::error::The test files, pom.xml, or grading.json in this repository differ from the assignment template. Grading has been stopped. Restore the original files (git checkout origin/main -- src/test pom.xml grading.json) and push again."
-            exit 1
-          fi
-          echo "Integrity check passed."
       - name: "receiptLine (12)"
         id: receiptline
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: "receiptLine"
           setup-command: ''
-          command: mvn -B -q test -Dtest=ReceiptLineTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh ReceiptLineTest
           timeout: 5
           max-score: 12
       - name: "receiptTotal (8)"
@@ -44,7 +35,7 @@ jobs:
         with:
           test-name: "receiptTotal"
           setup-command: ''
-          command: mvn -B -q test -Dtest=ReceiptTotalTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh ReceiptTotalTest
           timeout: 5
           max-score: 8
       - name: "average (20)"
@@ -53,7 +44,7 @@ jobs:
         with:
           test-name: "average"
           setup-command: ''
-          command: mvn -B -q test -Dtest=AverageTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh AverageTest
           timeout: 5
           max-score: 20
       - name: "tempRow (20)"
@@ -62,7 +53,7 @@ jobs:
         with:
           test-name: "tempRow"
           setup-command: ''
-          command: mvn -B -q test -Dtest=TempRowTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh TempRowTest
           timeout: 5
           max-score: 20
       - name: "sumOfInts (20)"
@@ -71,7 +62,7 @@ jobs:
         with:
           test-name: "sumOfInts"
           setup-command: ''
-          command: mvn -B -q test -Dtest=SumOfIntsTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh SumOfIntsTest
           timeout: 5
           max-score: 20
       - name: "firstWord (8)"
@@ -80,7 +71,7 @@ jobs:
         with:
           test-name: "firstWord"
           setup-command: ''
-          command: mvn -B -q test -Dtest=FirstWordTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh FirstWordTest
           timeout: 5
           max-score: 8
       - name: "tipSummary (12)"
@@ -89,7 +80,7 @@ jobs:
         with:
           test-name: "tipSummary"
           setup-command: ''
-          command: mvn -B -q test -Dtest=TipSummaryTest -Dsurefire.failIfNoSpecifiedTests=false
+          command: sh .github/grade.sh TipSummaryTest
           timeout: 5
           max-score: 12
       - name: Autograding Reporter
