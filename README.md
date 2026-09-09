@@ -1,6 +1,6 @@
 # Input, Output & Formatting
 
-**Unit 1 — Programming Fundamentals & Debugging** · Pairs with lecture 1.4 Input, Output & Formatting
+**Unit 1 — Programming Fundamentals & Debugging**
 
 The school store prints receipts, and the columns never line up. A bagel is
 1.25, a hoodie is 24.99, and when you glue them together with `+` and
@@ -10,7 +10,7 @@ to pull numbers back out of a line of text. This assignment uses both, and it
 walks straight through the bug you saw in class — *"why did my average come
 out 0?"* — three separate times.
 
-One design note. `Scanner` on `System.in` cannot be autograded (the grader
+`Scanner` on `System.in` cannot be autograded (the grader
 has no keyboard). So every method here takes a `String` and returns a
 `String` or a number. `new Scanner(line)` reads a `String` exactly the way
 `new Scanner(System.in)` reads the keyboard — same `nextInt()`, same
